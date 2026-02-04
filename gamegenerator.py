@@ -3,6 +3,7 @@ import os
 from datetime import datetime
 from checkers_types import Board, minimax_possiblemove
 import random
+import time
 
 
 class GameGenerator:
@@ -291,9 +292,12 @@ def main():
     print("Generating games with varied bot strengths...")
     
     # Games with depth 5 vs depth 2, pure minimax
+    
     #generator.generate_games(num_games=2, player1_depth=5, player2_depth=2, max_moves=50, random_move_chance=0.5, initial_random_moves=10)
-    generator.generate_games(num_games=1000, player1_depth=4, player2_depth=2, max_moves=60, random_move_chance=0.2, initial_random_moves=5)
-
+    t0 = time.time()
+    generator.generate_games(num_games=50, player1_depth=1, player2_depth=6, max_moves=120, random_move_chance=0.05, initial_random_moves=5)
+    t1 = time.time()
+    print(f"Gry zajeły: {(t1-t0)/60:.2f}")
 
     # Show summary of first generated game
     game_files = [f for f in os.listdir("training_games") if f.endswith('.pkl')]

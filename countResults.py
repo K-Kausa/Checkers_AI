@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 
-folder_z_grami = "/Users/norbert/Projects/golem/golem_checkers_ai/training_games"
+folder_z_grami = "training_games"
 
 
 games = []
